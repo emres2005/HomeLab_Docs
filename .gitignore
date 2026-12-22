@@ -1,0 +1,8 @@
+raw/
+PROMPT_LOG.md
+*.key
+*.pem
+*.xml
+*.env
+*.pfx
+*.p12
