@@ -1,8 +1,18 @@
 # DNS
 
-## Forwarders
+## Forwarders (`Emre-WindowsServer` — `192.168.10.10`)
 
 - `192.168.10.2`
+
+## Client Resolver Summary
+
+| Host / VM | Configured DNS Servers | Search Domain / Suffix |
+| --- | --- | --- |
+| Physical Host (`Wi-Fi`) | `1.1.1.1`, `1.0.0.1` | TBD |
+| `Emre-WindowsServer` (`192.168.10.10`) | `127.0.0.1` (forwards to `192.168.10.2`) | `domain.local` |
+| `DESKTOP-Win10Enterprise` (`192.168.10.11`) | `192.168.10.10` | `domain.local` |
+| `truenas` (`192.168.10.30`) | `192.168.10.10` | `domain.local` |
+| `ubuntu-server` (`192.168.10.40`) | `192.168.10.10`, `8.8.8.8` | TBD (`systemd-resolved` stub) |
 
 ## DNS Zones
 

@@ -1,3 +1,3 @@
 # pfSense Firewall Rules
 
-Status: TBD
+Status: TBD (pfSense offline / not queried)

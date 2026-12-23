@@ -1,3 +1,5 @@
 # Incident Log
 
-Status: TBD
+| Date | System | Symptom | Root Cause | Fix | Follow-Up |
+| --- | --- | --- | --- | --- | --- |
+| None recorded yet (TBD) | — | — | — | — | — |

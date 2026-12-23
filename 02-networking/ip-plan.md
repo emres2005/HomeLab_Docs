@@ -1,27 +1,18 @@
 # IP Plan
 
-## Discovered Subnet & IPv4 Allocations (`192.168.10.0/24`)
+## Verified Host, VMnet & VM Allocations
 
-| IP Address | Prefix | Hostname / FQDN | Interface / Source | Notes |
-| --- | --- | --- | --- | --- |
-| `192.168.10.2` | `/24` | TBD | DNS Forwarder on DC | Discovered via `Get-DnsServerForwarder` |
-| `192.168.10.10` | `/24` | `Emre-WindowsServer.domain.local` (`EMRE-WINDOWSSER`) | `Ethernet0` (DC) / AD / DNS | Domain Controller & DNS server |
-| `192.168.10.11` | `/24` | `DESKTOP-Win10Enterprise.domain.local` (`DESKTOP-WIN10EN`) | AD / DNS | Domain-joined computer |
-| `192.168.10.30` | `/24` | `truenas.domain.local` (`TRUENAS`) | AD / DNS | Domain-joined computer |
+| IP Address | Prefix | Hostname / Interface | MAC Address | Gateway | DNS Servers | Attachment / Source | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `*.*.*.*` | `*` | Host `Wi-Fi` | `*-*-*-*-*-*` | `*.*.*.*` | `1.1.1.1`, `1.0.0.1` | Physical Wi-Fi | Primary host uplink |
+| `192.168.23.1` | `/24` | Host `VMnet1` | `00-50-56-C0-00-01` | — | — | Host-Only | No queried VMs |
+| `192.168.10.1` | `/24` | Host `VMnet8` | `00-50-56-C0-00-08` | — | — | NAT | Lab VM subnet host interface |
+| `192.168.10.2` | `/24` | VMware NAT Gateway (inferred) | TBD | — | — | VMnet8 NAT | Default GW on TrueNAS & Ubuntu; DNS fwd on DC |
+| `192.168.10.10` | `/24` | `Emre-WindowsServer.domain.local` (`Ethernet0`) | TBD | None configured (`TBD`) | `127.0.0.1` (fwd `192.168.10.2`) | VMnet8 subnet | Domain Controller & DNS |
+| `192.168.10.11` | `/24` | `DESKTOP-Win10Enterprise.domain.local` (`Ethernet0`) | `00-0C-29-66-3E-85` | None configured (`TBD`) | `192.168.10.10` | VMnet8 subnet | Domain-joined Win10 LTSC |
+| `192.168.10.30` | `/24` | `truenas.domain.local` (`ens33`) | `00:0c:29:a9:7b:fe` | `192.168.10.2` | `192.168.10.10` | VMnet8 subnet | TrueNAS SAN/NAS |
+| `192.168.10.40` | `/24` | `ubuntu-server` (`ens33`) | `00:0c:29:02:bd:d2` | `192.168.10.2` | `192.168.10.10`, `8.8.8.8` | VMnet8 subnet | Ubuntu Server 26.04.1 LTS |
 
-## Domain Controller IPv4 Routes (`Ethernet0` & Loopback)
+## Offline / Unverified Subnets
 
-Default gateway (`0.0.0.0/0`): `TBD` (not present in `Get-NetRoute` output from DC).
-
-| InterfaceAlias | DestinationPrefix | NextHop |
-| --- | --- | --- |
-| `Ethernet0` | `192.168.10.0/24` | `0.0.0.0` |
-| `Ethernet0` | `192.168.10.10/32` | `0.0.0.0` |
-| `Ethernet0` | `192.168.10.255/32` | `0.0.0.0` |
-| `Ethernet0` | `224.0.0.0/4` | `0.0.0.0` |
-| `Ethernet0` | `255.255.255.255/32` | `0.0.0.0` |
-| `Loopback Pseudo-Interface 1` | `127.0.0.0/8` | `0.0.0.0` |
-| `Loopback Pseudo-Interface 1` | `127.0.0.1/32` | `0.0.0.0` |
-| `Loopback Pseudo-Interface 1` | `127.255.255.255/32` | `0.0.0.0` |
-| `Loopback Pseudo-Interface 1` | `224.0.0.0/4` | `0.0.0.0` |
-| `Loopback Pseudo-Interface 1` | `255.255.255.255/32` | `0.0.0.0` |
+- pfSense / ESXi / vCSA management & storage VLANs: `TBD`
